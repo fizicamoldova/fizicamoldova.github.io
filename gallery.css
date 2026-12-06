@@ -6,6 +6,10 @@
   letter-spacing: -.025em;
   line-height: 1.06;
 }
+.home-reading > section > h2 {
+  background: #eaf1f6;
+  padding: clamp(.75rem, 1.6vw, 1.25rem) clamp(1rem, 2vw, 1.5rem);
+}
 .team-gallery { align-self: stretch; }
 .gallery-slot, .team-slides { min-height: 100%; aspect-ratio: 3 / 2; }
 .gallery-slot .team-slides, .gallery-slot .team-slide img { background: var(--night); }
