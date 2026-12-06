@@ -1,4 +1,11 @@
 .home-hero { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.hero-copy { container-type: inline-size; }
+.home-hero .hero-copy h1 {
+  font-size: clamp(1.85rem, 4vw, 4rem);
+  font-size: clamp(1.5rem, 20cqi, 4.25rem);
+  letter-spacing: -.025em;
+  line-height: 1.06;
+}
 .team-gallery { align-self: stretch; }
 .gallery-slot, .team-slides { min-height: 100%; aspect-ratio: 3 / 2; }
 .gallery-slot .team-slides, .gallery-slot .team-slide img { background: var(--night); }
@@ -43,5 +50,9 @@
 html:has(.photo-viewer[open]) { overflow: hidden; }
 @media (max-width: 46rem) {
   .home-hero { grid-template-columns: 1fr; }
+  .home-hero .hero-copy h1 {
+    font-size: clamp(1.85rem, 8vw, 3rem);
+    font-size: clamp(1.5rem, 15cqi, 3rem);
+  }
   .photo-viewer { width: 100%; height: 100%; height: 100dvh; }
 }
