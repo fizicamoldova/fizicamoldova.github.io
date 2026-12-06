@@ -4,13 +4,11 @@ if (gallery) {
   const frame = gallery.querySelector('.team-slides');
   const status = gallery.querySelector('#gallery-status');
   const controls = gallery.querySelector('[data-gallery-controls]');
-  const toggle = gallery.querySelector('[data-gallery-toggle]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let target = 0;
   let revision = 0;
   let loading = false;
-  let paused = reducedMotion.matches;
   let inView = false;
   let hovering = false;
   let timer;
@@ -19,16 +17,10 @@ if (gallery) {
 
   function schedule() {
     clearTimeout(timer);
-    const focusedControl = gallery.querySelector(':focus-visible:not([data-gallery-toggle])');
-    if (!paused && !loading && inView && !hovering && !focusedControl && !document.hidden) {
+    const focusedControl = gallery.querySelector(':focus-visible');
+    if (!reducedMotion.matches && !loading && inView && !hovering && !focusedControl && !document.hidden) {
       timer = setTimeout(() => move(1), 6000);
     }
-  }
-
-  function updateToggle() {
-    toggle.classList.toggle('is-paused', paused);
-    toggle.setAttribute('aria-label', paused ? 'Pornește caruselul' : 'Pune caruselul pe pauză');
-    schedule();
   }
 
   function finishTransition() {
@@ -81,11 +73,6 @@ if (gallery) {
   }
 
   controls.hidden = false;
-  updateToggle();
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    updateToggle();
-  });
   controls.querySelector('[data-gallery-prev]').addEventListener('click', () => move(-1, true));
   controls.querySelector('[data-gallery-next]').addEventListener('click', () => move(1, true));
   frame.addEventListener('keydown', event => {
@@ -115,9 +102,8 @@ if (gallery) {
   gallery.addEventListener('focusout', () => queueMicrotask(schedule));
   document.addEventListener('visibilitychange', schedule);
   reducedMotion.addEventListener('change', event => {
-    paused = event.matches;
-    if (paused) finishTransition();
-    updateToggle();
+    if (event.matches) finishTransition();
+    schedule();
   });
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;

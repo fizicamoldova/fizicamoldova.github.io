@@ -63,30 +63,43 @@ h3 { font-size: 1.1rem; }
 .team-gallery { min-width: 0; align-self: center; }
 .team-slides { position: relative; aspect-ratio: 4 / 3; background: #111e2b; }
 .carousel-controls { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
-.carousel-controls button {
+.carousel-arrow {
   position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
   display: grid;
   place-items: center;
   inline-size: 2.75rem;
   block-size: 2.75rem;
   pointer-events: auto;
   border: 0;
-  border-radius: 3px;
+  border-radius: 50%;
   color: white;
-  background: rgb(13 24 34 / 78%);
+  background: transparent;
 }
-.carousel-controls button:hover { background: #0d1822; }
-.carousel-arrow { top: 50%; transform: translateY(-50%); }
-.carousel-arrow[data-gallery-prev] { left: .65rem; }
-.carousel-arrow[data-gallery-next] { right: .65rem; }
-.carousel-arrow span { inline-size: .65rem; block-size: .65rem; border-top: 2px solid; border-right: 2px solid; transform: translateX(-.12rem) rotate(45deg); }
-.carousel-arrow[data-gallery-prev] span { transform: translateX(.12rem) rotate(-135deg); }
-.carousel-toggle { top: .65rem; right: .65rem; }
-.carousel-toggle span { width: .6rem; height: .78rem; border-inline: 2px solid; }
-.carousel-toggle.is-paused span { width: 0; height: 0; border: .38rem solid transparent; border-right: 0; border-left: .6rem solid currentColor; }
+.carousel-arrow[data-gallery-prev] { left: .3rem; }
+.carousel-arrow[data-gallery-next] { right: .3rem; }
+.carousel-arrow span {
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  background: rgb(13 24 34 / 57%);
+}
+.carousel-arrow:hover span, .carousel-arrow:focus-visible span { background: rgb(13 24 34 / 85%); }
+.carousel-arrow span::before {
+  content: "";
+  inline-size: .5rem;
+  block-size: .5rem;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  transform: translateX(-.08rem) rotate(45deg);
+}
+.carousel-arrow[data-gallery-prev] span::before { transform: translateX(.08rem) rotate(-135deg); }
 @media (hover: hover) and (pointer: fine) {
-  .carousel-controls button { opacity: 0; pointer-events: none; }
-  .team-slides:hover .carousel-controls button, .team-slides:focus-within .carousel-controls button { opacity: 1; pointer-events: auto; }
+  .carousel-arrow { opacity: 0; pointer-events: none; }
+  .team-slides:hover .carousel-arrow, .team-slides:focus-within .carousel-arrow { opacity: 1; pointer-events: auto; }
 }
 .team-slide { position: absolute; inset: 0; z-index: 1; margin: 0; }
 .team-slide.is-outgoing { z-index: 0; }
