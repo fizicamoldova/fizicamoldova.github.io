@@ -176,10 +176,6 @@ h3 { font-size: 1.1rem; }
 .about-columns dl div { padding: .5rem 1rem; }
 .about-columns dt { font-weight: 600; }
 .about-columns dd { margin: 0; overflow-wrap: anywhere; }
-.footer { background: var(--night); color: white; }
-.footer-inner { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 1.65rem; }
-.footer-name { font-size: 1.25rem; }
-.footer nav { display: flex; flex-wrap: wrap; gap: 1rem; }
 
 @media (min-width: 60rem) and (min-height: 40rem) {
   .resource-contents { position: sticky; top: 1.25rem; }
