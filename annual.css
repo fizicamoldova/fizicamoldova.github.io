@@ -34,8 +34,7 @@ h2 { font-size: clamp(1.25rem, 2vw, 1.45rem); }
 h3 { font-size: 1.1rem; }
 .topbar { border-bottom: 1px solid var(--rule); }
 .nav-wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 2rem; padding-block: 1.25rem; }
-.logo { display: inline-flex; align-items: center; gap: .7rem; color: var(--night); font-weight: 700; font-size: clamp(1.18rem, 2vw, 1.45rem); letter-spacing: -.02em; line-height: 1.2; text-decoration: none; }
-.logo::before { content: ""; display: inline-block; width: 1.22rem; height: 1.38rem; border-inline: .4rem solid; border-left-color: #174d85; border-right-color: #ae3a43; background: #e6b44b; transform: skewY(-9deg); }
+.logo { color: var(--night); font-weight: 700; font-size: clamp(1.18rem, 2vw, 1.45rem); letter-spacing: -.02em; line-height: 1.2; text-decoration: none; }
 .main-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; font-size: .9375rem; }
 .main-nav a { padding-block: .5rem; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
 .main-nav a:hover { color: var(--accent); border-color: var(--rule); }
@@ -47,17 +46,6 @@ h3 { font-size: 1.1rem; }
 .page-heading:has(.home-hero) { padding: 0; background: transparent; }
 .home-hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); background: var(--night); color: white; }
 .hero-copy { min-width: 0; display: flex; align-items: flex-start; flex-direction: column; justify-content: center; gap: clamp(1.4rem, 3.4vw, 3rem); padding: clamp(1.75rem, 4.4vw, 4.5rem); }
-.hero-copy h1::before {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: .25rem;
-  margin-bottom: clamp(.9rem, 2.2vw, 1.6rem);
-  background: #e6b44b;
-  border-inline: 1rem solid;
-  border-left-color: #4b8fce;
-  border-right-color: #d96a6f;
-}
 .hero-copy h1 { color: white; font-size: clamp(2.8rem, 6.2vw, 5.6rem); line-height: .98; letter-spacing: -.045em; font-weight: 650; }
 .archive-action { display: inline-flex; align-items: center; gap: 1.4rem; padding: .68rem 1rem; color: var(--night); background: white; font-size: .9375rem; font-weight: 650; text-decoration: none; }
 .archive-action:hover { background: #dceaf4; }
