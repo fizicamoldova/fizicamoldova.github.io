@@ -16,18 +16,20 @@
   border: 0; background: transparent; cursor: zoom-in; pointer-events: auto;
 }
 .photo-expand:focus-visible { outline-offset: -4px; }
-.photo-expand span, .photo-close span {
-  display: grid; place-items: center; width: 1.75rem; height: 1.75rem;
-  border-radius: 50%; color: white; background: rgb(13 24 34 / 65%);
-  font: 400 1.15rem/1 Arial, sans-serif;
+.carousel-arrow::before {
+  content: "";
+  width: .62rem; height: .62rem;
+  border: solid white; border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 75%));
 }
-.photo-expand span { position: absolute; top: .75rem; right: .8rem; }
+.carousel-arrow[data-gallery-prev]::before { transform: rotate(-135deg); }
 .photo-close {
   position: absolute; z-index: 3; top: .2rem; right: .3rem;
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
   padding: 0; border: 0; background: transparent;
 }
-.photo-close span { font-size: 1.45rem; }
+.photo-close span { color: white; font: 400 1.45rem/1 Arial, sans-serif; text-shadow: 0 1px 3px #26303a; }
 .photo-viewer {
   width: min(92vw, 90rem); height: min(88vh, 60rem); height: min(88dvh, 60rem);
   max-width: none; max-height: none; padding: 0; border: 0;
@@ -38,10 +40,6 @@
 .photo-viewer .team-slide img { object-fit: contain; object-position: center; }
 .photo-viewer .photo-expand { display: none; }
 html:has(.photo-viewer[open]) { overflow: hidden; }
-@media (hover: hover) and (pointer: fine) {
-  .photo-expand span { opacity: 0; }
-  .team-slides:hover .photo-expand span, .photo-expand:focus-visible span { opacity: 1; }
-}
 @media (max-width: 46rem) {
   .home-hero { grid-template-columns: 1fr; }
   .photo-viewer { width: 100%; height: 100%; height: 100dvh; }
