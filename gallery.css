@@ -13,9 +13,16 @@
 }
 .team-gallery {
   --gallery-text: var(--on-night);
+  --caption-height: 3.5rem;
   align-self: stretch;
 }
-.gallery-slot, .team-slides { min-height: 100%; aspect-ratio: 3 / 2; }
+.gallery-slot .team-slides {
+  box-sizing: content-box;
+  aspect-ratio: 3 / 2;
+  padding-bottom: var(--caption-height);
+}
+.gallery-slot .team-slide { bottom: var(--caption-height); }
+.gallery-slot .carousel-controls { bottom: var(--caption-height); }
 .gallery-slot .team-slides, .gallery-slot .team-slide img { background: var(--night); }
 .team-slides { isolation: isolate; overflow: hidden; touch-action: pan-y pinch-zoom; }
 .team-slide img { object-fit: cover; object-position: center 44%; }
@@ -28,6 +35,30 @@
   font: 500 clamp(.8125rem, 1.2vw, .9375rem)/1.35 var(--sans);
 }
 .team-slide figcaption strong { font-weight: 700; }
+.gallery-slot .team-slide figcaption {
+  inset: 100% 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .1rem;
+  max-width: none;
+  height: var(--caption-height);
+  padding: .35rem clamp(.85rem, 1.6vw, 1.2rem);
+  border-top: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 0;
+  background: #102c48;
+  font-size: .8125rem;
+}
+.gallery-slot .team-slide figcaption strong {
+  font-size: clamp(.9375rem, 1.4vw, 1.0625rem);
+  line-height: 1.15;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gallery-slot .team-slides:not(:has(:focus-visible, .carousel-controls:hover)) .carousel-arrow {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
 .photo-expand {
   position: absolute; inset: 0; width: 100%; height: 100%; padding: 0;
   border: 0; background: transparent; cursor: zoom-in; pointer-events: auto;
@@ -36,8 +67,8 @@
 .carousel-arrow { color: var(--gallery-text); }
 .carousel-arrow::before {
   content: "";
-  width: .64rem; height: .64rem;
-  border: solid currentColor; border-width: 1.5px 1.5px 0 0;
+  width: .76rem; height: .76rem;
+  border: solid currentColor; border-width: 2px 2px 0 0;
   transform: rotate(45deg);
   filter: drop-shadow(0 0 2px rgb(0 0 0 / 95%)) drop-shadow(0 1px 1px rgb(0 0 0 / 85%));
 }

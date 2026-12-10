@@ -14,8 +14,8 @@ if (gallery) {
   let loading = false;
   let inView = false;
   let hovering = false;
-  const firstSlideDelay = 2400;
-  const slideDelay = 4800;
+  const firstSlideDelay = 1800;
+  const slideDelay = 4200;
   let hasNavigated = false;
   let timer;
   let transition;
