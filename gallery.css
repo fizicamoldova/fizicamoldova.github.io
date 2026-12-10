@@ -11,30 +11,35 @@
   padding: clamp(1rem, 2.4vw, 1.8rem);
   border: 0;
 }
-.team-gallery { align-self: stretch; }
+.team-gallery {
+  --gallery-text: var(--on-night);
+  align-self: stretch;
+}
 .gallery-slot, .team-slides { min-height: 100%; aspect-ratio: 3 / 2; }
 .gallery-slot .team-slides, .gallery-slot .team-slide img { background: var(--night); }
 .team-slides { isolation: isolate; overflow: hidden; touch-action: pan-y pinch-zoom; }
 .team-slide img { object-fit: cover; object-position: center 44%; }
 .team-slide.uncropped img { object-fit: contain; }
 .team-slide figcaption {
-  inset: auto auto .8rem .85rem;
-  padding: .28rem .54rem;
-  background: rgb(12 23 31 / 64%);
-  font-size: clamp(.75rem, 1vw, .85rem);
+  inset: auto auto clamp(.7rem, 1.5vw, 1rem) clamp(.7rem, 1.5vw, 1rem);
+  padding: .38rem .65rem;
+  background: rgb(12 23 31 / 72%);
+  color: var(--gallery-text);
+  font: 500 clamp(.8125rem, 1.2vw, .9375rem)/1.35 var(--sans);
 }
-.team-slide figcaption strong { font-weight: 650; }
+.team-slide figcaption strong { font-weight: 700; }
 .photo-expand {
   position: absolute; inset: 0; width: 100%; height: 100%; padding: 0;
   border: 0; background: transparent; cursor: zoom-in; pointer-events: auto;
 }
 .photo-expand:focus-visible { outline-offset: -4px; }
+.carousel-arrow { color: var(--gallery-text); }
 .carousel-arrow::before {
   content: "";
-  width: .62rem; height: .62rem;
-  border: solid white; border-width: 1.5px 1.5px 0 0;
+  width: .64rem; height: .64rem;
+  border: solid currentColor; border-width: 1.5px 1.5px 0 0;
   transform: rotate(45deg);
-  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 75%));
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / 95%)) drop-shadow(0 1px 1px rgb(0 0 0 / 85%));
 }
 .carousel-arrow[data-gallery-prev]::before { transform: rotate(-135deg); }
 .photo-close {
@@ -42,11 +47,11 @@
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
   padding: 0; border: 0; background: transparent;
 }
-.photo-close span { color: white; font: 400 1.45rem/1 Arial, sans-serif; text-shadow: 0 1px 3px #26303a; }
+.photo-close span { color: var(--gallery-text); font: 400 1.45rem/1 var(--sans); text-shadow: 0 1px 3px #26303a; }
 .photo-viewer {
   width: min(92vw, 90rem); height: min(88vh, 60rem); height: min(88dvh, 60rem);
   max-width: none; max-height: none; padding: 0; border: 0;
-  background: #111e2b; color: white;
+  background: #111e2b; color: var(--gallery-text);
 }
 .photo-viewer::backdrop { background: rgb(9 15 22 / 89%); }
 .photo-viewer .team-slides { height: 100%; aspect-ratio: auto; }

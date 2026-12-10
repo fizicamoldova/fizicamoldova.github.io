@@ -14,6 +14,9 @@ if (gallery) {
   let loading = false;
   let inView = false;
   let hovering = false;
+  const firstSlideDelay = 2400;
+  const slideDelay = 4800;
+  let hasNavigated = false;
   let timer;
   let transition;
   let outgoing;
@@ -23,7 +26,7 @@ if (gallery) {
     const focusedControl = gallery.querySelector(':focus-visible');
     if (!reducedMotion.matches && !navigator.connection?.saveData && !viewer.open &&
         !loading && inView && !hovering && !focusedControl && !document.hidden) {
-      timer = setTimeout(() => move(1), 6000);
+      timer = setTimeout(() => move(1), hasNavigated ? slideDelay : firstSlideDelay);
     }
   }
 
@@ -39,6 +42,7 @@ if (gallery) {
 
   async function move(step, manual = false) {
     clearTimeout(timer);
+    hasNavigated = true;
     target = (target + step + slides.length) % slides.length;
     const next = target;
     const request = ++revision;
