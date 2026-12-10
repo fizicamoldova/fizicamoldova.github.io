@@ -1,0 +1,34 @@
+{
+  "title": "IJSO 2022",
+  "competition": "IJSO",
+  "year": 2022,
+  "location": "Bogotá, Columbia",
+  "source": "https://old2025.chisinauedu.md/cinci-medalii-de-bronz-la-olimpiada-internationala-de-stiinte-pentru-juniori/",
+  "students": [
+    {
+      "name": "Darius Graur",
+      "school": "LT „Mihai Eminescu”, Bălți",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Alexandru Bordei",
+      "school": "Liceul „Prometeu-Prim”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Maxim Vivsic",
+      "school": "LT „Nicolae Milescu Spătarul”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Crina Mogorean",
+      "school": "LT „Mihai Viteazul”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Cristian Sochircă",
+      "school": "LT „Mircea Eliade”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

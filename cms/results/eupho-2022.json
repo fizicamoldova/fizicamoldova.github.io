@@ -1,0 +1,34 @@
+{
+  "title": "EuPhO 2022",
+  "competition": "EuPhO",
+  "year": 2022,
+  "location": "Ljubljana, Slovenia",
+  "source": "https://www.mec.gov.md/ro/content/medalii-de-bronz-si-mentiuni-de-onoare-pentru-republica-moldova-la-olimpiada-europeana-de",
+  "students": [
+    {
+      "name": "Marius Frija",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Ștefan Nicov",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Victor Șotropa",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Vadim Ionaș",
+      "school": "LT „Orizont”",
+      "award": "mențiune de onoare"
+    },
+    {
+      "name": "Andrei Zabun",
+      "school": "LTR „Aristotel”",
+      "award": "mențiune de onoare"
+    }
+  ]
+}

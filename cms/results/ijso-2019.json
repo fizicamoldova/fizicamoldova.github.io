@@ -1,0 +1,39 @@
+{
+  "title": "IJSO 2019",
+  "competition": "IJSO",
+  "year": 2019,
+  "location": "Doha, Qatar",
+  "source": "https://www.moldpres.md/rom/societate/elevi-din-r-moldova-au-obtinut-6-medalii-la-olimpiada-internationala-de-stiinte-pentru-juniori",
+  "students": [
+    {
+      "name": "Alexei Crivcianschi",
+      "school": "LT „Mihai Eminescu”, Bălți",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Andreea Cernei",
+      "school": "LT „Mihail Kogălniceanu”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Tiberiu Sprîncean",
+      "school": "LT „Nicolae Iorga”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Constantin Babuc",
+      "school": "LT „George Meniuc”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Francesca Alexandrina Talmaci",
+      "school": "Liceul „Prometeu-Prim”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Vladimir Cebotaroș",
+      "school": "LT „Mihai Eminescu”, Bălți",
+      "award": "medalie de bronz"
+    }
+  ]
+}

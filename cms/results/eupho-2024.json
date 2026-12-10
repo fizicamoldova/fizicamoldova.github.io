@@ -1,0 +1,29 @@
+{
+  "title": "EuPhO 2024",
+  "competition": "EuPhO",
+  "year": 2024,
+  "location": "Kutaisi, Georgia",
+  "source": "https://eupho.ee/wp-content/uploads/2024/07/EuPhO-2024-results-resultsforweb.pdf",
+  "students": [
+    {
+      "name": "Darius Graur",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Alex Secrieru",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Alexandru Bordei",
+      "school": "LT „Orizont”",
+      "award": "mențiune de onoare"
+    },
+    {
+      "name": "Marian Hariton",
+      "school": "LTR „Aristotel”",
+      "award": "mențiune de onoare"
+    }
+  ]
+}

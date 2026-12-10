@@ -1,0 +1,29 @@
+{
+  "title": "BPO 2025",
+  "competition": "BPO",
+  "year": 2025,
+  "location": "Ohrid, Macedonia de Nord",
+  "source": "https://radiomoldova.md/p/54311",
+  "students": [
+    {
+      "name": "Alex Secrieru",
+      "school": "LT „Orizont”",
+      "award": "medalie de aur"
+    },
+    {
+      "name": "Victor Sandu",
+      "school": "LT „Orizont”",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Vladislav Smochină",
+      "school": "LT „Orizont”",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Alexandru Macovei",
+      "school": "Liceul „Prometeu-Prim”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

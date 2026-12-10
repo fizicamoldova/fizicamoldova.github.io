@@ -1,0 +1,34 @@
+{
+  "title": "IPhO 2013",
+  "competition": "IPhO",
+  "year": 2013,
+  "location": "Copenhaga, Danemarca",
+  "source": "https://ipho-unofficial.org/timeline/2013/individual",
+  "students": [
+    {
+      "name": "Zanoci Cristian",
+      "school": "Cl.XII-a, LT Orizont",
+      "award": "Medalie de Argint"
+    },
+    {
+      "name": "Nicoleta Colibaba",
+      "school": "cl.X-a, LT Orizont",
+      "award": "Medalie de Argint"
+    },
+    {
+      "name": "Papanu Ilie",
+      "school": "cl.XII-a, LT Orizont",
+      "award": "Medalie de Bronz"
+    },
+    {
+      "name": "Dinu Purice",
+      "school": "cl.XI-a, LT Orizont",
+      "award": "Mențiune de Onoare"
+    },
+    {
+      "name": "Cristian Telescu",
+      "school": "cl.XI-a, LT Orizont",
+      "award": ""
+    }
+  ]
+}

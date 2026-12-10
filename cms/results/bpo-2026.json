@@ -1,0 +1,24 @@
+{
+  "title": "BPO 2026",
+  "competition": "BPO",
+  "year": 2026,
+  "location": "Istanbul, Turcia",
+  "source": "https://www.moldpres.md/eng/society/performance-of-students-from-moldova-at-balkan-physics-olympiad-gold-bronze-medals-and-special-prize",
+  "students": [
+    {
+      "name": "Victor Sandu",
+      "school": "LT „Orizont”",
+      "award": "medalie de aur"
+    },
+    {
+      "name": "Daria Boguș",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Damian Mîrza",
+      "school": "LTR „Aristotel”",
+      "award": "premiu special"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "IPhO 2025",
+  "competition": "IPhO",
+  "year": 2025,
+  "location": "Paris, Franța",
+  "source": "https://ipho-unofficial.org/timeline/2025/individual",
+  "students": [
+    {
+      "name": "Secrieru Alex",
+      "school": "cl.X-a, LT Orizont",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Darius Graur",
+      "school": "cl.XI-a, LT Orizont",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Victor Sandu",
+      "school": "cl.X-a, LT Orizont",
+      "award": "mențiune"
+    },
+    {
+      "name": "Vadim Arhip",
+      "school": "cl.XII-a, LT Orizont",
+      "award": "mențiune"
+    }
+  ]
+}

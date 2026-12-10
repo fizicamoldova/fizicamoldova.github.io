@@ -1,0 +1,34 @@
+{
+  "title": "IPhO 2022",
+  "competition": "IPhO",
+  "year": 2022,
+  "location": "Elveția · online",
+  "source": "https://ipho-unofficial.org/timeline/2022/individual",
+  "students": [
+    {
+      "name": "Ștefan Nicov",
+      "school": "cl.X-a, LT Orizont",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Victor Șotropa",
+      "school": "cl.XI-a, LT Orizont",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Marius Frija",
+      "school": "cl.XI-a, LT Orizont",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Andrei Zabun",
+      "school": "cl.XII-a, LT Aristotel",
+      "award": "mențiune"
+    },
+    {
+      "name": "Vadim Ionaș",
+      "school": "cl.X-a, LT Orizont",
+      "award": "mențiune"
+    }
+  ]
+}

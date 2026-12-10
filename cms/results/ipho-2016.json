@@ -1,0 +1,34 @@
+{
+  "title": "IPhO 2016",
+  "competition": "IPhO",
+  "year": 2016,
+  "location": "Zürich, Elveția",
+  "source": "https://ipho-unofficial.org/timeline/2016/individual",
+  "students": [
+    {
+      "name": "Vizitiv Gleb",
+      "school": "cl.XII-a, LT Orizont",
+      "award": "Medalie de Argint"
+    },
+    {
+      "name": "Calancea Laurențiu",
+      "school": "cl.XII-a, LT Orizont",
+      "award": "Medalie de Bronz"
+    },
+    {
+      "name": "Dimitriu Eugeniu",
+      "school": "cl.XI-a, LT Orizont",
+      "award": "Mențiune de onoare"
+    },
+    {
+      "name": "Dolgopol Romina",
+      "school": "cl.XII-a, LT Orizont",
+      "award": ""
+    },
+    {
+      "name": "Căruntu Patricia",
+      "school": "cl XII-a, LT Ștefan Cel Mare",
+      "award": ""
+    }
+  ]
+}

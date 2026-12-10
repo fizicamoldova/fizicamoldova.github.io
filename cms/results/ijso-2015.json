@@ -1,0 +1,34 @@
+{
+  "title": "IJSO 2015",
+  "competition": "IJSO",
+  "year": 2015,
+  "location": "Daegu, Coreea de Sud",
+  "source": "https://ibn.idsi.md/sites/default/files/imag_file/12_41_Olimpiada%20internationala%20de%20stiinte%20pentru%20juniori%2C%20editia%20a%20XII-a%2C%202-11%20decembrie%202015%2C%20Daegu%2C%20Republica%20Coreea_0.pdf",
+  "students": [
+    {
+      "name": "Bogdan Cuza",
+      "school": "LT „Mihail Kogălniceanu”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Andreea Jitaru",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Daniel Sîrețanu",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Tudor Șarpe",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Otilia Don",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

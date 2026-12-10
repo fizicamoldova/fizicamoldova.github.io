@@ -1,0 +1,29 @@
+{
+  "title": "IJSO 2026",
+  "competition": "IJSO",
+  "year": 2026,
+  "location": "Sofia, Bulgaria",
+  "source": "https://www.moldpres.md/eng/society/moldova-students-win-four-bronze-medals-at-international-junior-science-olympiad",
+  "students": [
+    {
+      "name": "Gabriel Cemîrtan",
+      "school": "LTR „Aristotel”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Daniel Surlari",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Andrei Tîltu",
+      "school": "Liceul „Prometeu-Prim”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Sofia Moldovan",
+      "school": "LT „Spiru Haret”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

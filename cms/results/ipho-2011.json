@@ -1,0 +1,34 @@
+{
+  "title": "IPhO 2011",
+  "competition": "IPhO",
+  "year": 2011,
+  "location": "Thailanda",
+  "source": "https://ipho-unofficial.org/timeline/2011/individual",
+  "students": [
+    {
+      "name": "Zanoci Cristian",
+      "school": "Cl.X-a, LT Orizont",
+      "award": "Medalie de Argint"
+    },
+    {
+      "name": "Zbirnea Alexei",
+      "school": "Cl.XII-a, LT Orizont",
+      "award": "Medalie de Bronz"
+    },
+    {
+      "name": "Toloacă Ion",
+      "school": "Cl.XI-a, LT Orizont",
+      "award": "Medalie de Bronz"
+    },
+    {
+      "name": "Papanu Ilie",
+      "school": "cl.X-a, LT Orizont",
+      "award": "Medalie de Bronz"
+    },
+    {
+      "name": "Cheian Dinis",
+      "school": "Cl.XI-a, LT Orizont",
+      "award": "Medalie de Bronz"
+    }
+  ]
+}

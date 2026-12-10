@@ -1,0 +1,29 @@
+{
+  "title": "EuPhO 2026",
+  "competition": "EuPhO",
+  "year": 2026,
+  "location": "Göteborg, Suedia",
+  "source": "https://eupho.ee/wp-content/uploads/2026/06/EuPhO_2026_Results_corrected.pdf",
+  "students": [
+    {
+      "name": "Alex Secrieru",
+      "school": "LT „Orizont”",
+      "award": "medalie de aur"
+    },
+    {
+      "name": "Darius Graur",
+      "school": "LT „Orizont”",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Victor Sandu",
+      "school": "LT „Orizont”",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Daniel Mardari",
+      "school": "LTR „Aristotel”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

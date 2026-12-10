@@ -1,0 +1,34 @@
+{
+  "title": "IPhO 2024",
+  "competition": "IPhO",
+  "year": 2024,
+  "location": "Isfahan, Iran",
+  "source": "https://ipho-unofficial.org/timeline/2024/individual",
+  "students": [
+    {
+      "name": "Secrieru Alex",
+      "school": "cl.IX-a, LT Orizont",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Hariton Marian",
+      "school": "cl.XII-a, LT Aristotel",
+      "award": "mențiune"
+    },
+    {
+      "name": "Ruslan Trocin",
+      "school": "cl.IX-a, LT Orizont",
+      "award": "mențiune"
+    },
+    {
+      "name": "Darius Graur",
+      "school": "cl.X-a, LT Orizont",
+      "award": "mențiune"
+    },
+    {
+      "name": "Alexandru Bordei",
+      "school": "cl.X-a, LT Orizont",
+      "award": ""
+    }
+  ]
+}

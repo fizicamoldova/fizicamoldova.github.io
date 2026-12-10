@@ -1,0 +1,24 @@
+{
+  "title": "IJSO 2023",
+  "competition": "IJSO",
+  "year": 2023,
+  "location": "Bangkok, Thailanda",
+  "source": "https://newsmaker.md/ro/trei-elevi-din-moldova-aduc-argintul-si-bronzul-din-thailanda-au-participat-la-olimpiada-de-stiinte-pentru-juniori",
+  "students": [
+    {
+      "name": "Alex Secrieru",
+      "school": "LT „Orizont”",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Bogdan Leahu",
+      "school": "Liceul „Prometeu-Prim”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Alexandru Macovei",
+      "school": "Liceul „Prometeu-Prim”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

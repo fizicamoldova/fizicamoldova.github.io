@@ -1,0 +1,34 @@
+{
+  "title": "EuPhO 2021",
+  "competition": "EuPhO",
+  "year": 2021,
+  "location": "Estonia, online",
+  "source": "https://ance.gov.md/node/1216",
+  "students": [
+    {
+      "name": "Vladimir Secu",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Ștefan Nicov",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Marius Frija",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Patrick Căruntu",
+      "school": "LT „Orizont”",
+      "award": "mențiune de onoare"
+    },
+    {
+      "name": "Victor Șotropa",
+      "school": "LT „Orizont”",
+      "award": "mențiune de onoare"
+    }
+  ]
+}

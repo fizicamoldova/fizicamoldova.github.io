@@ -1,0 +1,39 @@
+{
+  "title": "IJSO 2018",
+  "competition": "IJSO",
+  "year": 2018,
+  "location": "Gaborone, Botswana",
+  "source": "https://www.mecc.gov.md/ro/content/o-medalie-de-argint-si-cinci-medalii-de-bronz-obtinute-de-elevii-moldoveni-la-olimpiada",
+  "students": [
+    {
+      "name": "Ștefan Nicov",
+      "school": "LT „Mihai Eminescu”, Bălți",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Adelina Andrei",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Vladimir Purice",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Marius Frija",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Valerian Mocreac",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Victor Șotropa",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

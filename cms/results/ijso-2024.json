@@ -1,0 +1,29 @@
+{
+  "title": "IJSO 2024",
+  "competition": "IJSO",
+  "year": 2024,
+  "location": "București, România",
+  "source": "https://newtv.md/toate-stirile/lotul-olimpic-al-republicii-moldova-a-obtinut-patru-medalii-de-bronz-la-olimpiada-internationala-de-stiinte-pentru-juniori",
+  "students": [
+    {
+      "name": "Bogdan Leahu",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Daria Boguș",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Delia Sidlețchi",
+      "school": "LT „Mircea Eliade”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Tatiana Voloh",
+      "school": "LT „Nicolae Iorga”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

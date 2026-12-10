@@ -1,0 +1,24 @@
+{
+  "title": "IJSO 2012",
+  "competition": "IJSO",
+  "year": 2012,
+  "location": "Iran",
+  "source": "https://www.mts.gov.md/ro/content/elevii-moldoveni-au-venit-cu-medalii-de-la-olimpiada-internationala-de-stiinte-pentru",
+  "students": [
+    {
+      "name": "Gleb Vizitiv",
+      "school": "LT „Orizont”",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Alexandru Cotos",
+      "school": "Liceul „Prometeu-Prim”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Vladlena Horneț",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

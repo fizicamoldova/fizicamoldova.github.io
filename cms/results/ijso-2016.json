@@ -1,0 +1,39 @@
+{
+  "title": "IJSO 2016",
+  "competition": "IJSO",
+  "year": 2016,
+  "location": "Denpasar, Indonesia",
+  "source": "https://www.mecc.gov.md/sites/default/files/rezultatele_elevilor_moldoveni_la_ijso2016.pdf",
+  "students": [
+    {
+      "name": "Bogdan Cuza",
+      "school": "LT „Mihail Kogălniceanu”",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Mihail Lavric",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Alexandru Rudi",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Mihaela Eșanu",
+      "school": "LT „Gheorghe Asachi”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Nicolae Ducal",
+      "school": "LT „Mihai Viteazul”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Dan Cornescu",
+      "school": "Liceul „Prometeu-Prim”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

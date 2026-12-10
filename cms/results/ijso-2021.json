@@ -1,0 +1,34 @@
+{
+  "title": "IJSO 2021",
+  "competition": "IJSO",
+  "year": 2021,
+  "location": "Dubai, Emiratele Arabe Unite, online",
+  "source": "https://www.moldpres.md/rom/societate/elevi-din-r-moldova-au-cucerit-cinci-medalii-la-olimpiada-internationala-de-stiinte-",
+  "students": [
+    {
+      "name": "Leo Sprîncean",
+      "school": "LTR „Aristotel”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Bianca-Sofia Leahu",
+      "school": "Liceul „Prometeu-Prim”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Nikita Chiosa",
+      "school": "LT „Da Vinci”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Iulia Teleucă",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Daniil Miscenco",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

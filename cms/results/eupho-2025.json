@@ -1,0 +1,29 @@
+{
+  "title": "EuPhO 2025",
+  "competition": "EuPhO",
+  "year": 2025,
+  "location": "Sofia, Bulgaria",
+  "source": "https://eupho2025.phys.uni-sofia.bg/files/EuPhO-2025-results-070825.pdf",
+  "students": [
+    {
+      "name": "Darius Graur",
+      "school": "LT „Orizont”",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Alex Secrieru",
+      "school": "LT „Orizont”",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Victor Sandu",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Vadim Arhip",
+      "school": "LT „Alexandru Ioan Cuza”",
+      "award": "mențiune de onoare"
+    }
+  ]
+}

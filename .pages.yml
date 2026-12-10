@@ -1,0 +1,115 @@
+media:
+  - name: photos
+    label: Imagini pentru articole
+    input: assets/editor-images
+    output: /assets/editor-images
+    extensions: [jpg, jpeg, png, webp, gif]
+    rename: random
+    maxsize: 5MB
+  - name: pdfs
+    label: Documente de olimpiadă
+    input: subiecte/editor
+    output: /subiecte/editor
+    extensions: [pdf]
+    rename: random
+    maxsize: 15MB
+
+content:
+  - name: articles
+    label: Articole
+    type: collection
+    path: cms/articles
+    filename: "{primary}.json"
+    format: json
+    view:
+      fields: [title, published, visible]
+      primary: title
+      sort: [published, title]
+      default: { sort: published, order: desc }
+    fields:
+      - { name: title, label: Titlu, type: string, required: true }
+      - name: published
+        label: Data publicării
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - { name: summary, label: Rezumat, type: text, required: true }
+      - { name: visible, label: Publică pe site, type: boolean, default: false }
+      - name: body
+        label: Conținut
+        type: rich-text
+        required: true
+        options: { media: photos, switcher: false }
+
+  - name: papers
+    label: Subiecte și bareme
+    type: collection
+    path: cms/papers
+    filename: "{stage}-{year}-{grade}-{primary}.json"
+    format: json
+    view:
+      primary: title
+      fields: [title, stage, year, grade]
+    fields:
+      - { name: title, label: Titlul documentului, type: string, required: true }
+      - name: stage
+        label: Etapa
+        type: select
+        required: true
+        options:
+          values:
+            - { value: sector, label: Sector }
+            - { value: municipal, label: Municipală }
+            - { value: republican, label: Republicană }
+            - { value: baraj, label: Baraj }
+      - { name: year, label: Anul, type: number, required: true }
+      - name: grade
+        label: Clasa
+        type: select
+        required: true
+        options: { values: ["IX", "X", "XI", "XII"] }
+      - name: kind
+        label: Tipul documentului
+        type: select
+        required: true
+        options: { values: ["Subiecte", "Barem", "Subiecte și barem", "Rezultate"] }
+      - name: language
+        label: Limba
+        type: select
+        options: { values: ["RO", "RU", "RO/RU"] }
+      - name: file
+        label: Fișier PDF
+        type: file
+        required: true
+        options: { media: pdfs }
+
+  - name: results
+    label: Rezultate internaționale
+    type: collection
+    path: cms/results
+    filename: "{competition}-{year}.json"
+    format: json
+    view:
+      primary: title
+      fields: [title, competition, year]
+      sort: [year, title]
+      default: { sort: year, order: desc }
+    fields:
+      - { name: title, label: Titlu, type: string, required: true }
+      - name: competition
+        label: Competiția
+        type: select
+        required: true
+        options: { values: ["IPhO", "EuPhO", "BPO", "IJSO"] }
+      - { name: year, label: Anul, type: number, required: true }
+      - { name: location, label: Locul, type: string }
+      - { name: source, label: Link către sursă, type: string }
+      - { name: summary, label: Rezultatul echipei, type: text }
+      - name: students
+        label: Elevi și distincții
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Nume, type: string, required: true }
+          - { name: school, label: Instituție și clasă, type: string }
+          - { name: award, label: Distincție, type: string }

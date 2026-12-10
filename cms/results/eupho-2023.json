@@ -1,0 +1,29 @@
+{
+  "title": "EuPhO 2023",
+  "competition": "EuPhO",
+  "year": 2023,
+  "location": "Hannover, Germania",
+  "source": "https://eupho.ee/wp-content/uploads/2023/06/EuPhO23-results.pdf",
+  "students": [
+    {
+      "name": "Vadim Ionaș",
+      "school": "LT „Orizont”",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Ștefan Amarfi",
+      "school": "LT „Orizont”",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Paisie Rusu",
+      "school": "LTR „Aristotel”",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Victor Vorona",
+      "school": "LT „Orizont”",
+      "award": "medalie de bronz"
+    }
+  ]
+}

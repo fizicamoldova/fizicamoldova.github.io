@@ -1,0 +1,34 @@
+{
+  "title": "IPhO 2019",
+  "competition": "IPhO",
+  "year": 2019,
+  "location": "Israel",
+  "source": "https://ipho-unofficial.org/timeline/2019/individual",
+  "students": [
+    {
+      "name": "Daniel Sirețanu",
+      "school": "cl.XII-a, LT Orizont",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Danil Efimov",
+      "school": "cl.XI-a, LT Orizont",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Felicia-Daniela Moraru",
+      "school": "cl.XI-a, LT Orizont",
+      "award": ""
+    },
+    {
+      "name": "Vladimir Secu",
+      "school": "cl.IX-a, LT Orizont",
+      "award": ""
+    },
+    {
+      "name": "Marius Frija",
+      "school": "cl.IX-a, LT Orizont",
+      "award": ""
+    }
+  ]
+}

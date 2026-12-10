@@ -1,0 +1,34 @@
+{
+  "title": "IPhO 2015",
+  "competition": "IPhO",
+  "year": 2015,
+  "location": "Mumbai, India",
+  "source": "https://ipho-unofficial.org/timeline/2015/individual",
+  "students": [
+    {
+      "name": "Vizitiv Gleb",
+      "school": "cl.XI-a, LT Orizont",
+      "award": "Medalie de Bronz"
+    },
+    {
+      "name": "Calancea Laurențiu",
+      "school": "cl.XI-a, LT Orizont",
+      "award": "Medalie de Bronz"
+    },
+    {
+      "name": "Cotos Alexandru",
+      "school": "cl XII-a LT Prometeu",
+      "award": "Mențiune de onoare"
+    },
+    {
+      "name": "Dimitriu Eugeniu",
+      "school": "cl.XI-a, LT Orizont",
+      "award": ""
+    },
+    {
+      "name": "Dolgopol Romina",
+      "school": "cl.XII-a, LT Orizont",
+      "award": ""
+    }
+  ]
+}

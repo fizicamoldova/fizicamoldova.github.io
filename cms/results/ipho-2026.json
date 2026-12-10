@@ -1,0 +1,34 @@
+{
+  "title": "IPhO 2026",
+  "competition": "IPhO",
+  "year": 2026,
+  "location": "Bucaramanga, Columbia",
+  "source": "https://ipho-unofficial.org/timeline/2026/individual",
+  "students": [
+    {
+      "name": "Secrieru Alex",
+      "school": "cl.XI-a, LT Orizont",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Darius Graur",
+      "school": "cl.XII-a, LT Orizont",
+      "award": "medalie de argint"
+    },
+    {
+      "name": "Victor Sandu",
+      "school": "cl.XI-a, LT Orizont",
+      "award": "medalie de bronz"
+    },
+    {
+      "name": "Daniel Mardari",
+      "school": "cl.XII-a, LT Aristotel",
+      "award": "mențiune"
+    },
+    {
+      "name": "Alexandru Macovei",
+      "school": "cl.XI-a, LT Prometeu",
+      "award": "mențiune"
+    }
+  ]
+}
