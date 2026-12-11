@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 from datetime import date
 from html import escape
+from itertools import chain
 import json
 from pathlib import Path
 import re
@@ -20,6 +21,7 @@ STAGES = {
     "republican": "olimpiada-republicana-2011",
     "baraj": "baraj-fizica",
 }
+CONTESTS = {"galileo": "concursul-galileo", "impuls": "impuls-vi-vii"}
 COMPETITIONS = {
     "IPhO": "pagini/olimpiada-internationala",
     "EuPhO": "rezultate/eupho",
@@ -161,14 +163,18 @@ def grade_cell(grade, links):
 
 def render_papers(output):
     stages = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
-    for file, entry in entries("papers"):
+    contest_grades = {"galileo": GRADES, "impuls": ("VI", "VII", "VIII", "IX")}
+    all_contest_grades = ("VI", "VII", "VIII", *GRADES)
+    pages = STAGES | CONTESTS
+    for file, entry in chain(entries("papers"), entries("contests")):
         stage, year, grade = entry["stage"], int(entry["year"]), entry["grade"]
-        if stage not in STAGES or not 1990 <= year <= 2100 or grade not in GRADES or entry["kind"] not in KINDS:
+        if (stage not in pages or not 1990 <= year <= 2100
+                or grade not in (all_contest_grades if stage in CONTESTS else GRADES) or entry["kind"] not in KINDS):
             raise ValueError(f"Invalid olympiad paper: {file.name}")
         stages[stage][year][grade].append(paper_link(output, entry))
     year_list = r'<ul class="paper-years">(.*?)</ul>'
     for stage, years in stages.items():
-        page = output / "pagini" / STAGES[stage] / "index.html"
+        page = output / "pagini" / pages[stage] / "index.html"
         html = page.read_text(encoding="utf-8")
         existing = re.search(year_list, html, re.S)
         rows = {}
@@ -177,10 +183,16 @@ def render_papers(output):
                 r'(<li class="paper-edition"><h3>(\d{4})</h3>.*?</li>)', existing[1], re.S)}
         for year, grades in years.items():
             if year not in rows:
-                cells = "".join(grade_cell(grade, grades[grade]) for grade in GRADES)
+                default_grades = contest_grades.get(stage, GRADES)
+                ordered_grades = (grade for grade in all_contest_grades if grade in default_grades or grade in grades)
+                cells = "".join(grade_cell(grade, grades[grade]) for grade in ordered_grades)
                 rows[year] = f'<li class="paper-edition"><h3>{year}</h3><dl class="paper-grades">{cells}</dl></li>'
                 continue
             for grade, links in grades.items():
+                if stage in CONTESTS and f"<dt>Clasa {grade}</dt>" not in rows[year]:
+                    rows[year] = rows[year].replace("</dl>", grade_cell(grade, links) + "</dl>", 1)
+                    continue
+
                 def merge(match):
                     old = "" if match[2] == MISSING else match[2]
                     return match[1] + old + "".join(links) + "</dd>"
@@ -188,6 +200,11 @@ def render_papers(output):
         year_markup = '<ul class="paper-years">' + "\n".join(rows[y] for y in sorted(rows, reverse=True)) + "</ul>"
         if existing:
             html = replace_once(html, year_list, lambda _: year_markup)
+        elif stage == "impuls":
+            marker = '<section><h2>Ediții IMPULS</h2>'
+            section = f'<section class="stage-editions"><h2>Subiecte și bareme</h2><div class="local-paper-index">{year_markup}</div></section>'
+            html = replace_once(html, re.escape(marker), lambda _: section + marker)
+            html = html.replace("</head>", '<link rel="stylesheet" href="/stages.css"></head>', 1)
         else:
             marker = '<ul class="stage-years">'
             assert marker in html, f"Stage archive template missing: {page}"
