@@ -83,6 +83,46 @@ content:
         required: true
         options: { media: pdfs }
 
+  - name: contests
+    label: Galileo și IMPULS
+    type: collection
+    path: cms/contests
+    filename: "{stage}-{year}-{grade}-{primary}.json"
+    format: json
+    view:
+      primary: title
+      fields: [title, stage, year, grade]
+    fields:
+      - { name: title, label: Titlul documentului, type: string, required: true }
+      - name: stage
+        label: Concursul
+        type: select
+        required: true
+        options:
+          values:
+            - { value: galileo, label: Galileo }
+            - { value: impuls, label: IMPULS }
+      - { name: year, label: Anul, type: number, required: true }
+      - name: grade
+        label: Clasa
+        type: select
+        required: true
+        options: { values: ["VI", "VII", "VIII", "IX", "X", "XI", "XII"] }
+      - name: kind
+        label: Tipul documentului
+        type: select
+        required: true
+        options: { values: ["Subiecte", "Barem", "Subiecte și barem", "Rezultate"] }
+      - name: language
+        label: Limba
+        type: select
+        options: { values: ["RO", "RU", "RO/RU"] }
+      - name: file
+        label: Fișier PDF
+        type: file
+        required: true
+        options: { media: pdfs }
+
   - name: results
     label: Rezultate internaționale
     type: collection
