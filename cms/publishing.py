@@ -367,6 +367,16 @@ def prepare_site(output):
             resources(page, slug)
             if page.select_one('.stage-layout'):
                 editions(page)
+            if slug == 'olimpiada-republicana-2011':
+                years = page.select_one('.paper-years')
+                for edition in years.select(':scope > .paper-edition'):
+                    year = edition.h3.get_text(strip=True)
+                    if year.isdigit() and int(year) <= 2017:
+                        edition.decompose()
+                row = add(page, years, 'li', **{'class': 'paper-edition'})
+                add(page, row, 'h3', 'Până în 2017')
+                links = add(page, row, 'div', **{'class': 'stage-documents'})
+                add(page, links, 'a', 'Ordinele olimpiadelor republicane · ANCE', href='https://ance.gov.md/content/ordine')
             if slug == 'olimpiada-municipala':
                 for link in page.select('.stage-sidebar .stage-related'):
                     link.decompose()
