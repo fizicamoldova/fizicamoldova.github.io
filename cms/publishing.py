@@ -281,8 +281,6 @@ def editions(page):
             target = rows.get(item.h3.text.strip())
             docs = item.select_one('.stage-documents')
             if target is not None and docs:
-                if docs.a:
-                    target.append(docs.extract())
                 item.decompose()
         if not related.select_one('.stage-edition'):
             related.decompose()
@@ -298,25 +296,32 @@ def editions(page):
         related.decompose()
         for item in sorted(years.select('.paper-edition'), key=lambda row: row.h3.text.strip(), reverse=True):
             years.append(item.extract())
-    headings = page.select('.paper-edition h3, .legacy-content > h2, .stage-years .stage-edition h3')
-    destinations = {}
-    for h in headings:
-        match = re.search(r'\b(?:19|20)\d{2}\b',h.text)
-        if match and not h.find_parent('details'):
-            destinations.setdefault(match[0],h)
-    if len(destinations) < 4:
-        return False
-    nav = page.new_tag('div', attrs={'class':'year-jump','hidden':''})
-    add(page, nav, 'label', 'Mergi la ediția', **{'for':'edition'})
-    select = add(page, nav, 'select', id='edition')
-    add(page, select, 'option', 'Alege anul', value='')
-    for year, h in destinations.items():
-        h['id'] = h.get('id') or 'editia-'+year
-        h['tabindex'] = '-1'
-        add(page, select, 'option', year, value=h['id'])
-    first = next(iter(destinations.values()))
-    (first.find_parent(['ul','ol']) or first).insert_before(nav)
-    return True
+def municipal_packets(page, output):
+    rows = page.select('.paper-edition')
+    row = next(row for row in rows if row.h3.get_text(strip=True) == '2020')
+    packets = (
+        ('teorie', ('Subiecte · Teorie',), 'Subiecte · Teorie · RO/RU'),
+        ('experiment', ('Subiecte · Experiment',), 'Subiecte · Experiment · RO/RU'),
+        ('bareme', ('Barem', 'Soluții'), 'Bareme și soluții'),
+        ('foi-de-raspuns', ('Foaie de răspuns',), 'Foi de răspuns · Experiment · RO/RU'),
+    )
+    for cell in row.select('.paper-grades > div'):
+        grade = cell.dt.get_text(strip=True).split()[-1].lower()
+        if grade not in ('ix', 'xi'):
+            continue
+        for kind, prefixes, caption in packets:
+            links = [link for link in cell.dd.select('a')
+                     if link.get_text(strip=True).startswith(prefixes)]
+            if len(links) < 2:
+                continue
+            filename = f'municipala-2020-{grade}-{kind}.pdf'
+            directory = Path('subiecte/municipal/2020')
+            (output / directory).mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(HERE / filename, output / directory / filename)
+            links[0]['href'] = '/' + (directory / filename).as_posix()
+            links[0].string = caption
+            for link in links[1:]:
+                link.decompose()
 
 
 def prepare_site(output):
@@ -359,8 +364,12 @@ def prepare_site(output):
                     a.strong.string = routes[a['href']]
         else:
             resources(page, slug)
-            if page.select_one('.stage-layout, .galileo-papers') or route.startswith('/rezultate/') or slug == 'olimpiada-internationala':
-                interactive = editions(page)
+            if page.select_one('.stage-layout'):
+                editions(page)
+            if slug == 'olimpiada-municipala':
+                for link in page.select('.stage-sidebar .stage-related'):
+                    link.decompose()
+                municipal_packets(page, output)
         routes[route] = page.h1.get_text(' ', strip=True)
         if interactive or page.select_one('.album, .stage-layout'):
             add(page, page.head, 'link', rel='stylesheet', href=assets['archive.css'])

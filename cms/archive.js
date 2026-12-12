@@ -1,16 +1,4 @@
 (() => {
-  const jump = document.getElementById('edition');
-  if (jump) {
-    jump.parentElement.hidden = false;
-    jump.addEventListener('change', () => {
-      const target = document.getElementById(jump.value);
-      if (!target) return;
-      location.hash = target.id;
-      target.focus({preventScroll: true});
-      jump.value = '';
-    });
-  }
-
   const year = document.getElementById('an');
   if (!year) return;
   const topic = document.getElementById('tema');
