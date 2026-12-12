@@ -296,42 +296,43 @@ def editions(page):
         related.decompose()
         for item in sorted(years.select('.paper-edition'), key=lambda row: row.h3.text.strip(), reverse=True):
             years.append(item.extract())
-def municipal_packets(page, output):
-    rows = page.select('.paper-edition')
-    row = next(row for row in rows if row.h3.get_text(strip=True) == '2020')
-    packets = (
-        ('teorie', ('Subiecte · Teorie',), 'Subiecte · Teorie · RO/RU'),
-        ('experiment', ('Subiecte · Experiment',), 'Subiecte · Experiment · RO/RU'),
-        ('bareme', ('Barem', 'Soluții'), 'Bareme și soluții'),
-        ('foi-de-raspuns', ('Foaie de răspuns',), 'Foi de răspuns · Experiment · RO/RU'),
-    )
-    for cell in row.select('.paper-grades > div'):
-        grade = cell.dt.get_text(strip=True).split()[-1].lower()
-        if grade not in ('ix', 'xi'):
+def apply_paper_packets(page, output, packets, omitted_paths):
+    for link in page.select('.paper-grades a[href]'):
+        if link.get_text(strip=True).casefold().startswith(('foaie de răspuns', 'foi de răspuns')):
+            path = unquote(urlsplit(link['href']).path)
+            if path.startswith(('/subiecte/sector/', '/subiecte/municipal/')):
+                omitted_paths.add(path)
+                (output / path.lstrip('/')).unlink(missing_ok=True)
+            cell = link.parent
+            link.decompose()
+            if not cell.find('a') and not cell.get_text(strip=True):
+                add(page, cell, 'span', '—', **{'class': 'paper-missing'})
+    links_by_path = {}
+    for link in page.select('.paper-grades a[href]'):
+        links_by_path.setdefault(link['href'], []).append(link)
+    for filename, caption, source_paths in packets:
+        links = [link for path in source_paths for link in links_by_path.get(path, ())]
+        if len(links) < 2:
             continue
-        for kind, prefixes, caption in packets:
-            links = [link for link in cell.dd.select('a')
-                     if link.get_text(strip=True).startswith(prefixes)]
-            if len(links) < 2:
-                continue
-            filename = f'municipala-2020-{grade}-{kind}.pdf'
-            directory = Path('subiecte/municipal/2020')
-            (output / directory).mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(HERE / filename, output / directory / filename)
-            links[0]['href'] = '/' + (directory / filename).as_posix()
-            links[0].string = caption
-            for link in links[1:]:
-                link.decompose()
+        directory = Path('subiecte/pachete')
+        (output / directory).mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(HERE / filename, output / directory / filename)
+        links[0]['href'] = '/' + (directory / filename).as_posix()
+        links[0].string = caption
+        for link in links[1:]:
+            link.decompose()
 
 
 def prepare_site(output):
     catalog = json.loads((HERE/'editorial.json').read_text(encoding='utf-8'))
+    paper_packets = json.loads((HERE / 'paper-packets.json').read_text(encoding='utf-8'))
     assets = {}
     for name in ('archive.css', 'archive.js'):
         shutil.copyfile(HERE/name, output/name)
         assets[name] = '/'+name+'?v='+sha256((HERE/name).read_bytes()).hexdigest()[:10]
 
     routes = {}
+    omitted_paths = {EMPTY}
     paths = [output/'articole/index.html', *sorted(output.glob('articole/*/index.html')),
              *sorted(output.glob('pagini/*/index.html')), *sorted(output.glob('rezultate/*/index.html')),
              output/'rezultate/index.html', output/'despre/index.html', output/'index.html']
@@ -369,7 +370,8 @@ def prepare_site(output):
             if slug == 'olimpiada-municipala':
                 for link in page.select('.stage-sidebar .stage-related'):
                     link.decompose()
-                municipal_packets(page, output)
+            if slug in paper_packets:
+                apply_paper_packets(page, output, paper_packets[slug], omitted_paths)
         routes[route] = page.h1.get_text(' ', strip=True)
         if interactive or page.select_one('.album, .stage-layout'):
             add(page, page.head, 'link', rel='stylesheet', href=assets['archive.css'])
@@ -381,11 +383,14 @@ def prepare_site(output):
     records = []
     for item in json.loads(search.read_text(encoding='utf-8')):
         route = unquote(item['route'])
-        if route != EMPTY:
+        if route not in omitted_paths:
             item['title'] = routes.get(route, item['title'])
             records.append(item)
     search.write_text(json.dumps(records,ensure_ascii=False),encoding='utf-8')
     for name in ('sitemap.xml','sitemap.txt'):
         sitemap = output/name
         lines = sitemap.read_text(encoding='utf-8').splitlines(keepends=True)
-        sitemap.write_text(''.join(line for line in lines if EMPTY not in unquote(line)),encoding='utf-8')
+        def include(line):
+            url = line.strip().removeprefix('<url><loc>').split('</loc>', 1)[0]
+            return unquote(urlsplit(url).path) not in omitted_paths
+        sitemap.write_text(''.join(line for line in lines if include(line)), encoding='utf-8')
