@@ -12,6 +12,7 @@ import shutil
 from urllib.parse import quote, unquote, urlsplit
 
 from markdown_it import MarkdownIt
+from publishing import prepare_site
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://fizicamoldova.github.io"
@@ -262,6 +263,7 @@ def main():
     render_articles(output)
     render_papers(output)
     render_results(output)
+    prepare_site(output)
     print(f"Built static website in {output}")
 
 
