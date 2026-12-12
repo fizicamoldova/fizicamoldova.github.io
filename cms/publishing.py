@@ -90,8 +90,6 @@ def archive(page, catalog):
     filters = page.select_one('.archive-filter')
     filters.clear()
     filters['hidden'] = ''
-    add(page, filters, 'label', 'Caută în articole', **{'for': 'archive-query'})
-    add(page, filters, 'input', id='archive-query', type='search', placeholder='Titlu sau cuvânt-cheie')
     for key, label, default, options in [
         ('tema', 'Categorie', 'Toate categoriile', sorted(topics)),
         ('an', 'Anul publicării', 'Toți anii', sorted(years, reverse=True)),

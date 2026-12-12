@@ -11,31 +11,25 @@
     });
   }
 
-  const query = document.getElementById('archive-query');
-  if (!query) return;
   const year = document.getElementById('an');
+  if (!year) return;
   const topic = document.getElementById('tema');
   const status = document.getElementById('archive-status');
   const reset = document.getElementById('clear-filters');
   const empty = document.querySelector('.no-results');
-  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const articles = Array.from(document.querySelectorAll('.archive-card'), node => ({
-    node, text: normalize(node.textContent)
-  }));
-  const inputs = {q:query, an:year, tema:topic};
+  const articles = document.querySelectorAll('.archive-card');
+  const inputs = {an:year, tema:topic};
 
   function update(writeURL) {
-    const terms = normalize(query.value.trim()).split(/\s+/);
     let total = 0;
-    for (const {node, text} of articles) {
+    for (const node of articles) {
       node.hidden = (year.value && node.dataset.published !== year.value)
-        || (topic.value && node.dataset.topic !== topic.value)
-        || !terms.every(term => text.includes(term));
+        || (topic.value && node.dataset.topic !== topic.value);
       if (!node.hidden) total++;
     }
     status.textContent = total === 1 ? '1 articol' : total + (total % 100 >= 20 || total % 100 === 0 && total ? ' de articole' : ' articole');
     empty.hidden = total !== 0;
-    reset.hidden = !(year.value || topic.value || query.value);
+    reset.hidden = !(year.value || topic.value);
     if (!writeURL) return;
     const url = new URL(location.href);
     for (const [key, input] of Object.entries(inputs)) {
@@ -53,12 +47,11 @@
     }
     update(false);
   }
-  query.addEventListener('input', () => update(true));
   for (const select of [topic, year]) select.addEventListener('change', () => update(true));
   reset.addEventListener('click', () => {
-    query.value = year.value = topic.value = '';
+    year.value = topic.value = '';
     update(true);
-    query.focus();
+    topic.focus();
   });
   window.addEventListener('popstate', restore);
   document.querySelector('.archive-filter').hidden = false;
